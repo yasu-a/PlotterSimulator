@@ -1,7 +1,6 @@
-from ev3 import AbstractMoveModel
-
 import cv2
-import numpy as np
+
+from ev3 import AbstractMoveModel
 from ev3 import EV3, Motor, PlotterEnvironment
 
 

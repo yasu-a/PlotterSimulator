@@ -1,8 +1,8 @@
+import random
+from abc import abstractmethod, ABC
+
 import cv2
 import numpy as np
-import random
-
-from abc import abstractmethod, ABC
 
 
 class Motor:
@@ -47,7 +47,8 @@ class EV3:
 
 
 class AbstractMoveModel(ABC):
-    def __init__(self, ev3: EV3, motor_x_port: str, motor_y_port: str, x_ratio: float, y_ratio: float):
+    def __init__(self, ev3: EV3, motor_x_port: str, motor_y_port: str, x_ratio: float,
+                 y_ratio: float):
         self._ev3 = ev3
         self._motor_x_port = motor_x_port
         self._motor_y_port = motor_y_port
@@ -55,12 +56,14 @@ class AbstractMoveModel(ABC):
         self._y_ratio = y_ratio
 
     @abstractmethod
-    def loop(self, current_x_angle: float, current_y_angle: float, target_x_angle: float, target_y_angle: float):
+    def loop(self, current_x_angle: float, current_y_angle: float, target_x_angle: float,
+             target_y_angle: float):
         raise NotImplementedError()
 
 
 class PlotterEnvironment:
-    def __init__(self, ev3: EV3, motor_x_port: str, motor_y_port: str, x_ratio: float, y_ratio: float) -> None:
+    def __init__(self, ev3: EV3, motor_x_port: str, motor_y_port: str, x_ratio: float,
+                 y_ratio: float) -> None:
         self._ev3 = ev3
         self._pen_state = "up"
         self._motor_x_port = motor_x_port
@@ -104,7 +107,8 @@ class PlotterEnvironment:
             x, y = self.get_pen_xy()
             # 行(y)は高さ、列(x)は幅に対応
             if y < 0 or y >= self._plot_result.shape[0] or x < 0 or x >= self._plot_result.shape[1]:
-                raise IndexError(f"x: {x}, y: {y} is out of range: 0 <= y < {self._plot_result.shape[0]}, 0 <= x < {self._plot_result.shape[1]}")
+                raise IndexError(
+                    f"x: {x}, y: {y} is out of range: 0 <= y < {self._plot_result.shape[0]}, 0 <= x < {self._plot_result.shape[1]}")
             self._plot_result[y, x] = 255
 
     def is_at_target(self) -> bool:
